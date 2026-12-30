@@ -1,0 +1,32 @@
+---
+title: "Introduction to DirColoc"
+output: rmarkdown::html_vignette
+vignette: >
+  %\\VignetteIndexEntry{Introduction to DirColoc}
+  %\\VignetteEngine{knitr::rmarkdown}
+  %\\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+library(DirColoc)
+```
+
+# Example
+
+```{r}
+res <- dircoloc_abf(
+  beta1 = c(.110, .104, .040), se1 = c(.020, .020, .020),
+  beta2 = c(-.156, -.150, -.051), se2 = c(.030, .030, .030),
+  snp = c("SNP1", "SNP2", "SNP3")
+)
+res
+res$snp_results
+```
+
+# Limitations
+
+Alleles must be harmonized before analysis. Trait-specific effect posteriors
+are assumed independent, and at most one causal variant per trait is assumed
+in the analyzed region. Perform prior sensitivity analyses and validate
+with simulation and independent datasets.

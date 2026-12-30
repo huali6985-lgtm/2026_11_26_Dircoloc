@@ -1,0 +1,6 @@
+/output/
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
